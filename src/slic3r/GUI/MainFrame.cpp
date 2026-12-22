@@ -1346,11 +1346,16 @@ void MainFrame::update_title()
         return;
     m_title_cache = title;
 #ifdef __WINDOWS__
+#ifdef PREPARE_AMS_STANDALONE
+    const wxString window_title = title + " [Prepare AMS]";
+#else
+    const wxString& window_title = title;
+#endif
     if (m_topbar)
-        m_topbar->SetTitle(title);
+        m_topbar->SetTitle(window_title);
     // Also reflect the "*" in the window/taskbar title, which set_project_name builds
     // as "<name> - BambuStudio".
-    SetTitle(title + " - BambuStudio");
+    SetTitle(window_title + " - BambuStudio");
 #else
     SetTitle(title);
 #ifdef __APPLE__

@@ -147,6 +147,7 @@
 #include "ConfigWizard.hpp"
 #include "SyncAmsToasts.hpp"
 #include "SyncAmsDialog.hpp"
+#include "PrepareAms.hpp"
 #include "../Utils/ASCIIFolding.hpp"
 #include "../Utils/FixModelByWin10.hpp"
 #include "../Utils/UndoRedo.hpp"
@@ -1068,6 +1069,7 @@ struct Sidebar::priv
     wxStaticText* m_staticText_filament_settings;
     ScalableButton *  m_bpButton_add_filament{nullptr};
     ScalableButton *  m_bpButton_del_filament;
+    Button*           m_edit_ams{nullptr};
     ScalableButton *  m_bpButton_ams_filament{nullptr};
     ScalableButton *  m_bpButton_set_filament{nullptr};
     int m_menu_filament_id = -1;
@@ -1384,6 +1386,8 @@ void Sidebar::priv::adjust_filament_title_layout()
 
     wxSize panel_size      = m_panel_filament_title->GetSize();
     int    available_width = panel_size.GetWidth() - FromDIP(220);
+    if (m_edit_ams && m_edit_ams->IsShown())
+        available_width -= m_edit_ams->GetBestSize().GetWidth();
     // reserve room for the AMS sync / settings icon buttons on the right
     if (m_bpButton_ams_filament && m_bpButton_ams_filament->IsShown())
         available_width -= m_bpButton_ams_filament->GetSize().GetWidth();
@@ -4440,6 +4444,16 @@ Sidebar::Sidebar(Plater *parent)
     spliter_2->SetLineColour("#CECECE");
     scrolled_sizer->Add(spliter_2, 0, wxEXPAND);
 
+    p->m_edit_ams = new Button(p->m_panel_filament_title, _L("Edit AMS"));
+    p->m_edit_ams->SetFont(Label::Body_10);
+    p->m_edit_ams->SetPaddingSize(wxSize(FromDIP(6), FromDIP(3)));
+    p->m_edit_ams->SetCornerRadius(FromDIP(8));
+    p->m_edit_ams->SetToolTip(_L("Change the material and colour recorded in an AMS slot"));
+    p->m_edit_ams->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { PrepareAms::show(this); });
+    p->m_edit_ams->Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& e) {
+        e.Enable(!p->plater->is_background_process_slicing());
+    });
+    bSizer39->Add(p->m_edit_ams, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(4));
     bSizer39->AddStretchSpacer(1);
 
     p->m_purge_mode_btn = new Button(p->m_panel_filament_title, _L("Purge mode"));
@@ -6138,6 +6152,7 @@ void Sidebar::update_all_preset_comboboxes()
         p->btn_connect_printer->Hide();
         //only show sync-ams button for BBL printer
         p->m_bpButton_ams_filament->Show();
+        p->m_edit_ams->Show();
         //update print button default value for bbl or third-party printer
         p_mainframe->set_print_button_to_default(MainFrame::PrintSelectType::ePrintPlate);
         AppConfig* config = wxGetApp().app_config;
@@ -6180,6 +6195,7 @@ void Sidebar::update_all_preset_comboboxes()
     } else {
         p->btn_connect_printer->Show();
         p->m_bpButton_ams_filament->Hide();
+        p->m_edit_ams->Hide();
         reset_bed_type_combox_choices();
         p_mainframe->set_print_button_to_default(MainFrame::PrintSelectType::eSendGcode);
         auto cfg = preset_bundle.printers.get_edited_preset().config;
@@ -6688,6 +6704,7 @@ void Sidebar::msw_rescale()
     p->m_bpButton_add_filament->msw_rescale();
     p->m_bpButton_del_filament->msw_rescale();
     p->m_bpButton_ams_filament->msw_rescale();
+    p->m_edit_ams->Rescale();
     p->m_bpButton_set_filament->msw_rescale();
     p->m_flushing_volume_btn->Rescale();
     p->m_purge_mode_btn->Rescale();
@@ -6773,6 +6790,7 @@ void Sidebar::sys_color_changed()
     p->m_bpButton_add_filament->msw_rescale();
     p->m_bpButton_del_filament->msw_rescale();
     p->m_bpButton_ams_filament->msw_rescale();
+    p->m_edit_ams->Rescale();
     p->m_bpButton_set_filament->msw_rescale();
     p->m_flushing_volume_btn->Rescale();
     p->m_purge_mode_btn->Rescale();

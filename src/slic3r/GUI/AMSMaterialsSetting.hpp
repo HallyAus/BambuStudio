@@ -7,6 +7,7 @@
 #include "wxExtensions.hpp"
 #include "GUI_Utils.hpp"
 #include "DeviceManager.hpp"
+#include "PrepareAms.hpp"
 #include "wx/clrpicker.h"
 #include "wx/colourdata.h"
 #include "Widgets/RadioBox.hpp"
@@ -121,6 +122,7 @@ class AMSMaterialsSetting : public DPIDialog
 public:
     AMSMaterialsSetting(wxWindow *parent, wxWindowID id);
     ~AMSMaterialsSetting();
+    static void edit_from_prepare(wxWindow* parent, const PrepareAms::Slot& slot);
     void create();
 
     void update();
@@ -303,6 +305,8 @@ protected:
     std::string                          m_pending_spool_id;
     bool                                 m_pending_from_printer{false};
 
+    bool validate_prepare_target();
+    std::optional<PrepareAms::Slot>       m_prepare_slot;
     std::string                          m_popup_dev_id;
     std::shared_ptr<DevCtrlToken>        m_reread_token;
     wxTimer                              m_reread_result_timer;

@@ -27,6 +27,7 @@
 #include "DeviceCore/DevFilamentWeight.h"
 #include "DeviceCore/DevFilaSystem.h"
 #include "DeviceCore/DevManager.h"
+#include "DeviceCore/DevInfo.h"
 
 #include "fila_manager/wgtFilaManagerStore.h"
 #include "fila_manager/wgtFilaManagerCloudDispatcher.h"
@@ -66,7 +67,7 @@ static std::string colour_to_ams_string(const wxColour& color)
     return col_buf;
 }
 
-static void popup_rfid_material_view_by_tray(MachineObject* machine_obj, int ams_id, int slot_id, const DevAmsTray& tray)
+static void show_tray_editor(AMSMaterialsSetting& dlg, MachineObject* machine_obj, int ams_id, int slot_id, const DevAmsTray& tray)
 {
     if (!machine_obj) return;
 
@@ -94,8 +95,6 @@ static void popup_rfid_material_view_by_tray(MachineObject* machine_obj, int ams
         }
     }
 
-    wxWindow* parent = static_cast<wxWindow*>(wxGetApp().mainframe);
-    AMSMaterialsSetting dlg(parent, wxID_ANY);
     dlg.obj      = machine_obj;
     dlg.ams_id   = ams_id;
     dlg.slot_id  = slot_id;
@@ -120,6 +119,46 @@ static void popup_rfid_material_view_by_tray(MachineObject* machine_obj, int ams
     }
 
     dlg.Popup(filament, sn_number, temp_min, temp_max, k_val, n_val, total_weight, remain_weight);
+}
+
+void AMSMaterialsSetting::edit_from_prepare(wxWindow* parent, const PrepareAms::Slot& slot)
+{
+    auto* manager = wxGetApp().getDeviceManager();
+    auto* printer = manager ? manager->get_selected_machine() : nullptr;
+    if (!manager || !manager->get_agent() || manager->get_my_machine(slot.printer) != printer ||
+        !PrepareAms::still_editable(printer, slot)) return;
+    auto* tray = printer->GetFilaSystem()->GetAmsTray(std::to_string(slot.unit), std::to_string(slot.tray));
+    if (!tray) return;
+    const DevAmsTray snapshot = *tray;
+    AMSMaterialsSetting dlg(parent, wxID_ANY);
+    dlg.m_prepare_slot = slot;
+    dlg.SetTitle(wxString::FromUTF8(printer->get_dev_name()) + " / " + wxString::FromUTF8(slot.label));
+    // The Device tab normally refreshes PA profiles for its own editor.
+    wxTimer profiles;
+    profiles.Bind(wxEVT_TIMER, [&dlg, printer](wxTimerEvent&) {
+        auto* devices = wxGetApp().getDeviceManager();
+        if (devices && devices->get_selected_machine() == printer && dlg.IsShown())
+            dlg.TryRefreshPAProfiles();
+    });
+    profiles.Start(1000);
+    show_tray_editor(dlg, printer, slot.unit, slot.tray, snapshot);
+}
+
+bool AMSMaterialsSetting::validate_prepare_target()
+{
+    if (!m_prepare_slot) return true;
+    auto* manager = wxGetApp().getDeviceManager();
+    auto* selected = manager ? manager->get_selected_machine() : nullptr;
+    if (manager && manager->get_agent() && selected == obj && manager->get_my_machine(m_prepare_slot->printer) == obj &&
+        ams_id == m_prepare_slot->unit && slot_id == m_prepare_slot->tray &&
+        PrepareAms::still_editable(selected, *m_prepare_slot))
+        return true;
+
+    MessageDialog warning(this, _L("The printer or AMS slot has changed or is unavailable. Check the slot and try again."),
+                          _L("Edit AMS"), wxOK | wxICON_WARNING);
+    warning.ShowModal();
+    if (IsModal()) EndModal(wxID_CANCEL);
+    return false;
 }
 
 static int filament_color_type_to_ams_ctype(FilamentColor::ColorType type, size_t color_count)
@@ -909,6 +948,7 @@ void AMSMaterialsSetting::update_total_weight_preview()
 }
 
 void AMSMaterialsSetting::on_select_reset(wxCommandEvent& event) {
+    if (!validate_prepare_target()) return;
     // View-only mode never commits changes.
     if (m_view_only) {
         return;
@@ -918,7 +958,7 @@ void AMSMaterialsSetting::on_select_reset(wxCommandEvent& event) {
         // Official RFID filament: clear the RFID filament info (when supported) plus the PA
         // calibration selection, then close. Ported from the merged AMSRFIDMaterialView::on_reset.
         MessageDialog msg_dlg(nullptr, _L("Are you sure you want to clear the filament information?"), wxEmptyString, wxICON_WARNING | wxOK | wxCANCEL);
-        if (msg_dlg.ShowModal() != wxID_OK)
+        if (msg_dlg.ShowModal() != wxID_OK || !validate_prepare_target())
             return;
 
         if (obj) {
@@ -959,7 +999,7 @@ void AMSMaterialsSetting::on_select_reset(wxCommandEvent& event) {
 
     MessageDialog msg_dlg(nullptr, _L("Are you sure you want to clear the filament information?"), wxEmptyString, wxICON_WARNING | wxOK | wxCANCEL);
     auto result = msg_dlg.ShowModal();
-    if (result != wxID_OK)
+    if (result != wxID_OK || !validate_prepare_target())
         return;
 
     m_nozzle_temp_min_str = wxString();
@@ -1211,6 +1251,7 @@ public:
 
 void AMSMaterialsSetting::on_select_ok(wxCommandEvent& event)
 {
+    if (!validate_prepare_target()) return;
     if (!obj) {
         return;
     }
@@ -1250,7 +1291,7 @@ void AMSMaterialsSetting::on_select_ok(wxCommandEvent& event)
             if (preset_type_changed || color_changed) {
             FilaManagerPromptDialog dlg(this);
             const int result = dlg.ShowModal();
-            if (result == FilaManagerPromptDialog::RESULT_CANCEL)
+            if (result == FilaManagerPromptDialog::RESULT_CANCEL || !validate_prepare_target())
                 return;
             auto compute_series = [](const FilamentBaseInfo& fi) -> std::string {
                 const std::string& original = fi.filament_name;
@@ -1459,6 +1500,8 @@ void AMSMaterialsSetting::on_select_ok(wxCommandEvent& event)
     }
 
 
+    // Nested confirmation windows may have allowed a printer or spool change.
+    if (!validate_prepare_target()) return;
     // set filament
     std::shared_ptr<DevCtrlToken> fila_setting_token;
     if (m_is_third) {
@@ -1633,6 +1676,7 @@ static wxString material_color_label(const wxString& filament_id, const Filament
 
 void AMSMaterialsSetting::on_select_reread(wxCommandEvent& event)
 {
+    if (!validate_prepare_target()) return;
     if (!obj || !can_show_reread_btn()) return;
 
     auto tray_opt = obj->get_tray(ams_id, slot_id);
@@ -1681,12 +1725,20 @@ void AMSMaterialsSetting::on_reread_result_timer(wxTimerEvent& event)
     const int open_ams_id = ams_id;
     const int open_slot_id = slot_id;
     const std::string open_dev_id = m_popup_dev_id;
+    // In Prepare, return to the live picker after rereading. The original
+    // snapshot and the picker parent cannot outlive the modal editor.
+    if (m_prepare_slot) {
+        m_reread_token.reset();
+        if (IsModal()) EndModal(wxID_OK);
+        return;
+    }
     const auto tray_snapshot = *tray_opt;
     wxGetApp().CallAfter([open_dev_id, open_ams_id, open_slot_id, tray_snapshot]() {
         auto* dev_mgr = wxGetApp().getDeviceManager();
         MachineObject* selected = dev_mgr ? dev_mgr->get_selected_machine() : nullptr;
         if (!selected || selected->get_dev_id() != open_dev_id) return;
-        popup_rfid_material_view_by_tray(selected, open_ams_id, open_slot_id, tray_snapshot);
+        AMSMaterialsSetting dlg(wxGetApp().mainframe, wxID_ANY);
+        show_tray_editor(dlg, selected, open_ams_id, open_slot_id, tray_snapshot);
     });
 
     m_reread_token.reset();

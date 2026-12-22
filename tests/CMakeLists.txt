@@ -51,6 +51,9 @@ add_subdirectory(fff_print)
 add_subdirectory(fila_manager)
 add_subdirectory(filament_group)
 add_subdirectory(nozzle_inventory)
+add_executable(prepare_ams_tests prepare_ams_tests.cpp)
+target_link_libraries(prepare_ams_tests PRIVATE Catch2::Catch2)
+add_test(NAME prepare_ams COMMAND prepare_ams_tests)
 add_subdirectory(libslic3r_utils)
 add_subdirectory(alert_dialog_gallery EXCLUDE_FROM_ALL) # interactive, build explicitly
 

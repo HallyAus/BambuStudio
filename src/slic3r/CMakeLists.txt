@@ -268,6 +268,8 @@ set(SLIC3R_GUI_SOURCES
     GUI/AMSDryControl.hpp
     GUI/AMSMaterialsSetting.cpp
     GUI/AMSMaterialsSetting.hpp
+    GUI/PrepareAms.cpp
+    GUI/PrepareAms.hpp
     GUI/AMSNewFilamentDialogs.cpp
     GUI/AMSNewFilamentDialogs.hpp
     GUI/FilamentSelectDialog.cpp
@@ -1002,3 +1004,9 @@ endif ()
 
 # Add a definition so that we can tell we are compiling slic3r.
 target_compile_definitions(libslic3r_gui PRIVATE SLIC3R_CURRENTLY_COMPILING_GUI_MODULE)
+if(WIN32)
+    option(PREPARE_AMS_STANDALONE "Keep the Prepare AMS build separate from installed Bambu Studio" ON)
+    if(PREPARE_AMS_STANDALONE)
+        target_compile_definitions(libslic3r_gui PRIVATE PREPARE_AMS_STANDALONE)
+    endif()
+endif()

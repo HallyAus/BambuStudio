@@ -2768,7 +2768,11 @@ bool GUI_App::confirm_mesh_paint_warning()
 void GUI_App::init_app_config()
 {
 	// Profiles for the alpha are stored into the PrusaSlicer-alpha directory to not mix with the current release.
+#ifdef PREPARE_AMS_STANDALONE
+    SetAppName(SLIC3R_APP_KEY "PrepareAMS");
+#else
     SetAppName(SLIC3R_APP_KEY);
+#endif
 //	SetAppName(SLIC3R_APP_KEY "-alpha");
 //  SetAppName(SLIC3R_APP_KEY "-beta");
 //	SetAppDisplayName(SLIC3R_APP_NAME);
@@ -2848,7 +2852,8 @@ void GUI_App::init_app_config()
         Slic3r::set_logging_level(Slic3r::level_string_to_boost(loglevel));
     }
     else {
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(PREPARE_AMS_STANDALONE)
+        // Don't inherit the official installation's file associations in a fresh standalone profile.
         // update associate files from registry information
         if (is_associate_files(L"3mf")) {
             app_config->set("associate_3mf", "true");
