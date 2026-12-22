@@ -52,9 +52,12 @@ public:
         column->Add(panel, 1, wxEXPAND | wxLEFT | wxRIGHT, gap);
         auto* actions = new wxBoxSizer(wxHORIZONTAL);
         sync = new wxButton(this, wxID_ANY, _L("Sync project filaments"));
+        sync->SetMinSize(wxSize(sync->GetBestSize().x + FromDIP(22), FromDIP(28)));
         actions->Add(sync);
         actions->AddStretchSpacer();
-        actions->Add(new wxButton(this, wxID_CANCEL, _L("Close")));
+        auto* close = new wxButton(this, wxID_CANCEL, _L("Close"));
+        close->SetMinSize(FromDIP(wxSize(84, 28)));
+        actions->Add(close);
         column->Add(actions, 0, wxEXPAND | wxALL, gap);
         SetSizerAndFit(column);
         CentreOnParent();
@@ -138,13 +141,13 @@ private:
         else if (!printer)
             message = _L("Select a printer to see its AMS slots.");
         else if (!ready(printer))
-            message = _L("Waiting for an online printer with current FDM status.");
+            message = _L("Waiting for the printer to connect and report its AMS slots.");
         else if (next.empty())
             message = _L("No AMS slots detected on this printer.");
         else if (std::any_of(next.begin(), next.end(), [](const Slot& slot) { return slot.state == State::Locked; }))
             message = _L("Slots in use or locked by the printer cannot be edited.");
         else
-            message = _L("Select a slot to edit the printer. Project sync is optional.");
+            message = _L("Select a slot to edit its filament. Syncing the project is optional.");
         if (status->GetLabel() != message) {
             status->SetLabel(message);
             status->Wrap(status->GetClientSize().x);
@@ -167,11 +170,13 @@ private:
             auto* button = new wxButton(panel, wxID_ANY, title, wxDefaultPosition,
                                         wxSize(-1, FromDIP(42)), wxBU_LEFT);
             wxGetApp().UpdateDarkUI(button);
-            if (!slot.colour.empty() && slot.state != State::Empty && slot.state != State::Reading) {
+            // Reserve the same swatch column for empty and reading slots.
+            {
                 const int side = FromDIP(20);
                 wxBitmap chip(side, side);
                 wxMemoryDC dc(chip);
-                dc.SetBrush(wxBrush(DevAmsTray::decode_color(slot.colour)));
+                const bool show_colour = !slot.colour.empty() && slot.state != State::Empty && slot.state != State::Reading;
+                dc.SetBrush(wxBrush(show_colour ? DevAmsTray::decode_color(slot.colour) : button->GetBackgroundColour()));
                 dc.SetPen(*wxGREY_PEN);
                 dc.DrawRectangle(0, 0, side, side);
                 dc.SelectObject(wxNullBitmap);
