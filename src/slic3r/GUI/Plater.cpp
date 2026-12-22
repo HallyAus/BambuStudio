@@ -4445,11 +4445,12 @@ Sidebar::Sidebar(Plater *parent)
     scrolled_sizer->Add(spliter_2, 0, wxEXPAND);
 
     p->m_edit_ams = new Button(p->m_panel_filament_title, _L("Edit AMS"));
-    p->m_edit_ams->SetFont(Label::Body_10);
-    p->m_edit_ams->SetPaddingSize(wxSize(FromDIP(6), FromDIP(3)));
+    p->m_edit_ams->SetFont(Label::Body_12);
+    p->m_edit_ams->SetBorderColor(StateColor(std::make_pair(wxColour("#00AE42"), (int)StateColor::Normal)));
+    p->m_edit_ams->SetPaddingSize(wxSize(FromDIP(9), FromDIP(3)));
     p->m_edit_ams->SetCornerRadius(FromDIP(8));
     p->m_edit_ams->SetToolTip(_L("Change the material and colour recorded in an AMS slot"));
-    p->m_edit_ams->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { PrepareAms::show(this); });
+    p->m_edit_ams->Bind(wxEVT_BUTTON, [this](wxCommandEvent&) { PrepareAms::show(wxGetTopLevelParent(this)); });
     p->m_edit_ams->Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& e) {
         e.Enable(!p->plater->is_background_process_slicing());
     });

@@ -1439,6 +1439,18 @@ void MainFrame::show_option(bool show)
     }
 }
 
+// Bambu printers use MonitorPanel. Defer the separate print host browser
+// until a non-Bambu preset or a queued printer URL actually needs it.
+static PrinterWebView* ensure_print_host_view(wxWindow* parent, PrinterWebView*& view)
+{
+    if (!view) {
+        PERF_TRACE("mainframe.create_print_host_view");
+        view = new PrinterWebView(parent);
+        view->Hide();
+    }
+    return view;
+}
+
 void MainFrame::init_tabpanel()
 {
     // wxNB_NOPAGETHEME: Disable Windows Vista theme for the Notebook background. The theme performance is terrible on Windows 10
@@ -1542,7 +1554,7 @@ void MainFrame::init_tabpanel()
                 }
                 if (url.empty()) {
                     wxString url = wxString::Format("file://%s/web/device/missing_connection.html", from_u8(resources_dir()));
-                    m_printer_view->load_url(url);
+                    ensure_print_host_view(m_tabpanel, m_printer_view)->load_url(url);
                 }
             }
         }
@@ -1678,16 +1690,9 @@ void MainFrame::init_tabpanel()
         m_tabpanel->AddPage(m_monitor, _L("Device"), std::string("tab_monitor_active"), std::string("tab_monitor_active"), false);
     }
 
-    {
-        PERF_TRACE("startup.mainframe.printer_view");
-        m_printer_view = new PrinterWebView(m_tabpanel);
-        Bind(EVT_LOAD_PRINTER_URL, [this](wxCommandEvent &evt) {
-            wxString url = evt.GetString();
-            //select_tab(MainFrame::tpMonitor);
-            m_printer_view->load_url(url);
-        });
-        m_printer_view->Hide();
-    }
+    Bind(EVT_LOAD_PRINTER_URL, [this](wxCommandEvent &evt) {
+        ensure_print_host_view(m_tabpanel, m_printer_view)->load_url(evt.GetString());
+    });
 
     if (wxGetApp().is_enable_multi_machine()) {
         PERF_TRACE("startup.mainframe.multi_machine");
@@ -1732,14 +1737,14 @@ void MainFrame::init_tabpanel()
 
 // OrcaSlicer
 void MainFrame::show_device(bool bBBLPrinter) {
-  if (m_tabpanel->GetPage(tpMonitor) != m_monitor &&
-      m_tabpanel->GetPage(tpMonitor) != m_printer_view) {
+  auto* current = m_tabpanel->GetPage(tpMonitor);
+  if (!current || (current != m_monitor && current != m_printer_view)) {
     BOOST_LOG_TRIVIAL(error) << "Failed to find device tab";
     return;
   }
   if (bBBLPrinter) {
-    if (m_tabpanel->GetPage(tpMonitor) != m_monitor) {
-        m_printer_view->Show(false);
+    if (current != m_monitor) {
+        current->Hide();
         m_monitor->Show(false);
         m_tabpanel->RemovePage(tpMonitor);
         m_tabpanel->InsertPage(tpMonitor, m_monitor, _L("Device"),
@@ -1747,8 +1752,8 @@ void MainFrame::show_device(bool bBBLPrinter) {
                              std::string("tab_monitor_active"), false);
     }
   } else {
-    if (m_tabpanel->GetPage(tpMonitor) != m_printer_view) {
-        m_printer_view->Show(false);
+    if (current != m_printer_view) {
+        ensure_print_host_view(m_tabpanel, m_printer_view)->Hide();
         m_monitor->Show(false);
         m_tabpanel->RemovePage(tpMonitor);
         m_tabpanel->InsertPage(tpMonitor, m_printer_view, _L("Device"),
