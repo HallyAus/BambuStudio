@@ -25,15 +25,21 @@ function pnpmPackages(relative) {
 }
 
 const shared = { 'cross-spawn': '7.1.1', 'js-yaml': '4.3.2' }
-const device = { ...shared, vite: '6.4.6', undici: '7.30.1', postcss: '8.5.23' }
+const device = { ...shared, zod: '4.6.6', vite: '6.4.6', undici: '7.30.1', postcss: '8.5.23' }
 
-test('device page pnpm security floors', () => check(pnpmPackages('../pnpm-lock.yaml'), { ...device, tar: '7.5.24', rollup: '4.59.0' }))
+function checkDevice(entries) {
+  check(entries, { ...device, rollup: '4.59.0' })
+  if (entries.some(([name]) => name === 'tar')) check(entries, { tar: '8.0.2' })
+}
+
+test('device page pnpm security floors', () => checkDevice(pnpmPackages('../pnpm-lock.yaml')))
 test('device page npm security floors', () => {
   const { packages } = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'))
   const entries = Object.entries(packages)
     .filter(([path]) => /(?:^|\/)node_modules\/[^/]+$/.test(path))
     .map(([path, pkg]) => [path.split('/').at(-1), pkg.version])
-  check(entries, { ...device, seroval: '1.6.8' })
+  checkDevice(entries)
+  check(entries, { seroval: '1.6.8' })
 })
 test('web e2e pnpm security floors', () => {
   check(pnpmPackages('../../../../../../tests/web-e2e/pnpm-lock.yaml'), { ...shared, semver: '7.8.6' })

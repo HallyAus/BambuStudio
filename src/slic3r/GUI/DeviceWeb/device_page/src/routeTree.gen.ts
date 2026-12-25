@@ -8,396 +8,220 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-// Import Routes
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as Filament_managerRouteImport } from './routes/filament_manager'
+import { Route as Device_pageAms_bridge_debugRouteImport } from './routes/device_page/ams_bridge_debug'
+import { Route as Device_pageAms_control_webRouteImport } from './routes/device_page/ams_control_web'
+import { Route as Device_pageAms_control_web_debugRouteImport } from './routes/device_page/ams_control_web_debug'
+import { Route as Device_pageAms_ext_filament_editRouteImport } from './routes/device_page/ams_ext_filament_edit'
+import { Route as Device_pageAms_ext_operationRouteImport } from './routes/device_page/ams_ext_operation'
+import { Route as Device_pageAms_filament_hotendRouteImport } from './routes/device_page/ams_filament_hotend'
+import { Route as Device_pageAms_mapping_hotendRouteImport } from './routes/device_page/ams_mapping_hotend'
+import { Route as Device_pageAuto_refill_refill_infoRouteImport } from './routes/device_page/auto_refill_refill_info'
+import { Route as Device_pageConnected_slotsRouteImport } from './routes/device_page/connected_slots'
+import { Route as Device_pageControl_panelRouteImport } from './routes/device_page/control_panel'
+import { Route as Device_pageControl_panel_debugRouteImport } from './routes/device_page/control_panel_debug'
+import { Route as Device_pageFilament_loadRouteImport } from './routes/device_page/filament_load'
+import { Route as Device_pageFilament_manual_pullRouteImport } from './routes/device_page/filament_manual_pull'
+import { Route as Device_pageHotend_detailRouteImport } from './routes/device_page/hotend_detail'
+import { Route as Device_pageHotend_rackRouteImport } from './routes/device_page/hotend_rack'
+import { Route as Device_pageHotend_rack_debugRouteImport } from './routes/device_page/hotend_rack_debug'
+import { Route as Device_pagePrint_queueRouteImport } from './routes/device_page/print_queue'
 
-import { Route as rootRoute } from './routes/__root'
-import { Route as FilamentmanagerImport } from './routes/filament_manager'
-import { Route as AppImport } from './routes/app'
-import { Route as AboutImport } from './routes/about'
-import { Route as IndexImport } from './routes/index'
-import { Route as DevicepagePrintqueueImport } from './routes/device_page/print_queue'
-import { Route as DevicepageHotendrackdebugImport } from './routes/device_page/hotend_rack_debug'
-import { Route as DevicepageHotendrackImport } from './routes/device_page/hotend_rack'
-import { Route as DevicepageHotenddetailImport } from './routes/device_page/hotend_detail'
-import { Route as DevicepageFilamentmanualpullImport } from './routes/device_page/filament_manual_pull'
-import { Route as DevicepageFilamentloadImport } from './routes/device_page/filament_load'
-import { Route as DevicepageControlpaneldebugImport } from './routes/device_page/control_panel_debug'
-import { Route as DevicepageControlpanelImport } from './routes/device_page/control_panel'
-import { Route as DevicepageConnectedslotsImport } from './routes/device_page/connected_slots'
-import { Route as DevicepageAutorefillrefillinfoImport } from './routes/device_page/auto_refill_refill_info'
-import { Route as DevicepageAmsmappinghotendImport } from './routes/device_page/ams_mapping_hotend'
-import { Route as DevicepageAmsfilamenthotendImport } from './routes/device_page/ams_filament_hotend'
-import { Route as DevicepageAmsextoperationImport } from './routes/device_page/ams_ext_operation'
-import { Route as DevicepageAmsextfilamenteditImport } from './routes/device_page/ams_ext_filament_edit'
-import { Route as DevicepageAmscontrolwebdebugImport } from './routes/device_page/ams_control_web_debug'
-import { Route as DevicepageAmscontrolwebImport } from './routes/device_page/ams_control_web'
-import { Route as DevicepageAmsbridgedebugImport } from './routes/device_page/ams_bridge_debug'
-
-// Create/Update Routes
-
-const FilamentmanagerRoute = FilamentmanagerImport.update({
-  id: '/filament_manager',
-  path: '/filament_manager',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const AppRoute = AppImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const AboutRoute = AboutImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const IndexRoute = IndexImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-const DevicepagePrintqueueRoute = DevicepagePrintqueueImport.update({
-  id: '/device_page/print_queue',
-  path: '/device_page/print_queue',
-  getParentRoute: () => rootRoute,
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-const DevicepageHotendrackdebugRoute = DevicepageHotendrackdebugImport.update({
-  id: '/device_page/hotend_rack_debug',
-  path: '/device_page/hotend_rack_debug',
-  getParentRoute: () => rootRoute,
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-const DevicepageHotendrackRoute = DevicepageHotendrackImport.update({
-  id: '/device_page/hotend_rack',
-  path: '/device_page/hotend_rack',
-  getParentRoute: () => rootRoute,
+const Filament_managerRoute = Filament_managerRouteImport.update({
+  id: '/filament_manager',
+  path: '/filament_manager',
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-const DevicepageHotenddetailRoute = DevicepageHotenddetailImport.update({
-  id: '/device_page/hotend_detail',
-  path: '/device_page/hotend_detail',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const DevicepageFilamentmanualpullRoute =
-  DevicepageFilamentmanualpullImport.update({
-    id: '/device_page/filament_manual_pull',
-    path: '/device_page/filament_manual_pull',
-    getParentRoute: () => rootRoute,
+const Device_pageAms_bridge_debugRoute =
+  Device_pageAms_bridge_debugRouteImport.update({
+    id: '/device_page/ams_bridge_debug',
+    path: '/device_page/ams_bridge_debug',
+    getParentRoute: () => rootRouteImport,
   } as any)
-
-const DevicepageFilamentloadRoute = DevicepageFilamentloadImport.update({
-  id: '/device_page/filament_load',
-  path: '/device_page/filament_load',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const DevicepageControlpaneldebugRoute =
-  DevicepageControlpaneldebugImport.update({
-    id: '/device_page/control_panel_debug',
-    path: '/device_page/control_panel_debug',
-    getParentRoute: () => rootRoute,
+const Device_pageAms_control_webRoute =
+  Device_pageAms_control_webRouteImport.update({
+    id: '/device_page/ams_control_web',
+    path: '/device_page/ams_control_web',
+    getParentRoute: () => rootRouteImport,
   } as any)
-
-const DevicepageControlpanelRoute = DevicepageControlpanelImport.update({
-  id: '/device_page/control_panel',
-  path: '/device_page/control_panel',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const DevicepageConnectedslotsRoute = DevicepageConnectedslotsImport.update({
-  id: '/device_page/connected_slots',
-  path: '/device_page/connected_slots',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const DevicepageAutorefillrefillinfoRoute =
-  DevicepageAutorefillrefillinfoImport.update({
-    id: '/device_page/auto_refill_refill_info',
-    path: '/device_page/auto_refill_refill_info',
-    getParentRoute: () => rootRoute,
-  } as any)
-
-const DevicepageAmsmappinghotendRoute = DevicepageAmsmappinghotendImport.update(
-  {
-    id: '/device_page/ams_mapping_hotend',
-    path: '/device_page/ams_mapping_hotend',
-    getParentRoute: () => rootRoute,
-  } as any,
-)
-
-const DevicepageAmsfilamenthotendRoute =
-  DevicepageAmsfilamenthotendImport.update({
-    id: '/device_page/ams_filament_hotend',
-    path: '/device_page/ams_filament_hotend',
-    getParentRoute: () => rootRoute,
-  } as any)
-
-const DevicepageAmsextoperationRoute = DevicepageAmsextoperationImport.update({
-  id: '/device_page/ams_ext_operation',
-  path: '/device_page/ams_ext_operation',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const DevicepageAmsextfilamenteditRoute =
-  DevicepageAmsextfilamenteditImport.update({
-    id: '/device_page/ams_ext_filament_edit',
-    path: '/device_page/ams_ext_filament_edit',
-    getParentRoute: () => rootRoute,
-  } as any)
-
-const DevicepageAmscontrolwebdebugRoute =
-  DevicepageAmscontrolwebdebugImport.update({
+const Device_pageAms_control_web_debugRoute =
+  Device_pageAms_control_web_debugRouteImport.update({
     id: '/device_page/ams_control_web_debug',
     path: '/device_page/ams_control_web_debug',
-    getParentRoute: () => rootRoute,
+    getParentRoute: () => rootRouteImport,
   } as any)
-
-const DevicepageAmscontrolwebRoute = DevicepageAmscontrolwebImport.update({
-  id: '/device_page/ams_control_web',
-  path: '/device_page/ams_control_web',
-  getParentRoute: () => rootRoute,
+const Device_pageAms_ext_filament_editRoute =
+  Device_pageAms_ext_filament_editRouteImport.update({
+    id: '/device_page/ams_ext_filament_edit',
+    path: '/device_page/ams_ext_filament_edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageAms_ext_operationRoute =
+  Device_pageAms_ext_operationRouteImport.update({
+    id: '/device_page/ams_ext_operation',
+    path: '/device_page/ams_ext_operation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageAms_filament_hotendRoute =
+  Device_pageAms_filament_hotendRouteImport.update({
+    id: '/device_page/ams_filament_hotend',
+    path: '/device_page/ams_filament_hotend',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageAms_mapping_hotendRoute =
+  Device_pageAms_mapping_hotendRouteImport.update({
+    id: '/device_page/ams_mapping_hotend',
+    path: '/device_page/ams_mapping_hotend',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageAuto_refill_refill_infoRoute =
+  Device_pageAuto_refill_refill_infoRouteImport.update({
+    id: '/device_page/auto_refill_refill_info',
+    path: '/device_page/auto_refill_refill_info',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageConnected_slotsRoute =
+  Device_pageConnected_slotsRouteImport.update({
+    id: '/device_page/connected_slots',
+    path: '/device_page/connected_slots',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageControl_panelRoute =
+  Device_pageControl_panelRouteImport.update({
+    id: '/device_page/control_panel',
+    path: '/device_page/control_panel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageControl_panel_debugRoute =
+  Device_pageControl_panel_debugRouteImport.update({
+    id: '/device_page/control_panel_debug',
+    path: '/device_page/control_panel_debug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageFilament_loadRoute =
+  Device_pageFilament_loadRouteImport.update({
+    id: '/device_page/filament_load',
+    path: '/device_page/filament_load',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageFilament_manual_pullRoute =
+  Device_pageFilament_manual_pullRouteImport.update({
+    id: '/device_page/filament_manual_pull',
+    path: '/device_page/filament_manual_pull',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageHotend_detailRoute =
+  Device_pageHotend_detailRouteImport.update({
+    id: '/device_page/hotend_detail',
+    path: '/device_page/hotend_detail',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pageHotend_rackRoute = Device_pageHotend_rackRouteImport.update({
+  id: '/device_page/hotend_rack',
+  path: '/device_page/hotend_rack',
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-const DevicepageAmsbridgedebugRoute = DevicepageAmsbridgedebugImport.update({
-  id: '/device_page/ams_bridge_debug',
-  path: '/device_page/ams_bridge_debug',
-  getParentRoute: () => rootRoute,
+const Device_pageHotend_rack_debugRoute =
+  Device_pageHotend_rack_debugRouteImport.update({
+    id: '/device_page/hotend_rack_debug',
+    path: '/device_page/hotend_rack_debug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Device_pagePrint_queueRoute = Device_pagePrint_queueRouteImport.update({
+  id: '/device_page/print_queue',
+  path: '/device_page/print_queue',
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-// Populate the FileRoutesByPath interface
-
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexImport
-      parentRoute: typeof rootRoute
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutImport
-      parentRoute: typeof rootRoute
-    }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppImport
-      parentRoute: typeof rootRoute
-    }
-    '/filament_manager': {
-      id: '/filament_manager'
-      path: '/filament_manager'
-      fullPath: '/filament_manager'
-      preLoaderRoute: typeof FilamentmanagerImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_bridge_debug': {
-      id: '/device_page/ams_bridge_debug'
-      path: '/device_page/ams_bridge_debug'
-      fullPath: '/device_page/ams_bridge_debug'
-      preLoaderRoute: typeof DevicepageAmsbridgedebugImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_control_web': {
-      id: '/device_page/ams_control_web'
-      path: '/device_page/ams_control_web'
-      fullPath: '/device_page/ams_control_web'
-      preLoaderRoute: typeof DevicepageAmscontrolwebImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_control_web_debug': {
-      id: '/device_page/ams_control_web_debug'
-      path: '/device_page/ams_control_web_debug'
-      fullPath: '/device_page/ams_control_web_debug'
-      preLoaderRoute: typeof DevicepageAmscontrolwebdebugImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_ext_filament_edit': {
-      id: '/device_page/ams_ext_filament_edit'
-      path: '/device_page/ams_ext_filament_edit'
-      fullPath: '/device_page/ams_ext_filament_edit'
-      preLoaderRoute: typeof DevicepageAmsextfilamenteditImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_ext_operation': {
-      id: '/device_page/ams_ext_operation'
-      path: '/device_page/ams_ext_operation'
-      fullPath: '/device_page/ams_ext_operation'
-      preLoaderRoute: typeof DevicepageAmsextoperationImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_filament_hotend': {
-      id: '/device_page/ams_filament_hotend'
-      path: '/device_page/ams_filament_hotend'
-      fullPath: '/device_page/ams_filament_hotend'
-      preLoaderRoute: typeof DevicepageAmsfilamenthotendImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/ams_mapping_hotend': {
-      id: '/device_page/ams_mapping_hotend'
-      path: '/device_page/ams_mapping_hotend'
-      fullPath: '/device_page/ams_mapping_hotend'
-      preLoaderRoute: typeof DevicepageAmsmappinghotendImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/auto_refill_refill_info': {
-      id: '/device_page/auto_refill_refill_info'
-      path: '/device_page/auto_refill_refill_info'
-      fullPath: '/device_page/auto_refill_refill_info'
-      preLoaderRoute: typeof DevicepageAutorefillrefillinfoImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/connected_slots': {
-      id: '/device_page/connected_slots'
-      path: '/device_page/connected_slots'
-      fullPath: '/device_page/connected_slots'
-      preLoaderRoute: typeof DevicepageConnectedslotsImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/control_panel': {
-      id: '/device_page/control_panel'
-      path: '/device_page/control_panel'
-      fullPath: '/device_page/control_panel'
-      preLoaderRoute: typeof DevicepageControlpanelImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/control_panel_debug': {
-      id: '/device_page/control_panel_debug'
-      path: '/device_page/control_panel_debug'
-      fullPath: '/device_page/control_panel_debug'
-      preLoaderRoute: typeof DevicepageControlpaneldebugImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/filament_load': {
-      id: '/device_page/filament_load'
-      path: '/device_page/filament_load'
-      fullPath: '/device_page/filament_load'
-      preLoaderRoute: typeof DevicepageFilamentloadImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/filament_manual_pull': {
-      id: '/device_page/filament_manual_pull'
-      path: '/device_page/filament_manual_pull'
-      fullPath: '/device_page/filament_manual_pull'
-      preLoaderRoute: typeof DevicepageFilamentmanualpullImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/hotend_detail': {
-      id: '/device_page/hotend_detail'
-      path: '/device_page/hotend_detail'
-      fullPath: '/device_page/hotend_detail'
-      preLoaderRoute: typeof DevicepageHotenddetailImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/hotend_rack': {
-      id: '/device_page/hotend_rack'
-      path: '/device_page/hotend_rack'
-      fullPath: '/device_page/hotend_rack'
-      preLoaderRoute: typeof DevicepageHotendrackImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/hotend_rack_debug': {
-      id: '/device_page/hotend_rack_debug'
-      path: '/device_page/hotend_rack_debug'
-      fullPath: '/device_page/hotend_rack_debug'
-      preLoaderRoute: typeof DevicepageHotendrackdebugImport
-      parentRoute: typeof rootRoute
-    }
-    '/device_page/print_queue': {
-      id: '/device_page/print_queue'
-      path: '/device_page/print_queue'
-      fullPath: '/device_page/print_queue'
-      preLoaderRoute: typeof DevicepagePrintqueueImport
-      parentRoute: typeof rootRoute
-    }
-  }
-}
-
-// Create and export the route tree
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
-  '/filament_manager': typeof FilamentmanagerRoute
-  '/device_page/ams_bridge_debug': typeof DevicepageAmsbridgedebugRoute
-  '/device_page/ams_control_web': typeof DevicepageAmscontrolwebRoute
-  '/device_page/ams_control_web_debug': typeof DevicepageAmscontrolwebdebugRoute
-  '/device_page/ams_ext_filament_edit': typeof DevicepageAmsextfilamenteditRoute
-  '/device_page/ams_ext_operation': typeof DevicepageAmsextoperationRoute
-  '/device_page/ams_filament_hotend': typeof DevicepageAmsfilamenthotendRoute
-  '/device_page/ams_mapping_hotend': typeof DevicepageAmsmappinghotendRoute
-  '/device_page/auto_refill_refill_info': typeof DevicepageAutorefillrefillinfoRoute
-  '/device_page/connected_slots': typeof DevicepageConnectedslotsRoute
-  '/device_page/control_panel': typeof DevicepageControlpanelRoute
-  '/device_page/control_panel_debug': typeof DevicepageControlpaneldebugRoute
-  '/device_page/filament_load': typeof DevicepageFilamentloadRoute
-  '/device_page/filament_manual_pull': typeof DevicepageFilamentmanualpullRoute
-  '/device_page/hotend_detail': typeof DevicepageHotenddetailRoute
-  '/device_page/hotend_rack': typeof DevicepageHotendrackRoute
-  '/device_page/hotend_rack_debug': typeof DevicepageHotendrackdebugRoute
-  '/device_page/print_queue': typeof DevicepagePrintqueueRoute
+  '/filament_manager': typeof Filament_managerRoute
+  '/device_page/ams_bridge_debug': typeof Device_pageAms_bridge_debugRoute
+  '/device_page/ams_control_web': typeof Device_pageAms_control_webRoute
+  '/device_page/ams_control_web_debug': typeof Device_pageAms_control_web_debugRoute
+  '/device_page/ams_ext_filament_edit': typeof Device_pageAms_ext_filament_editRoute
+  '/device_page/ams_ext_operation': typeof Device_pageAms_ext_operationRoute
+  '/device_page/ams_filament_hotend': typeof Device_pageAms_filament_hotendRoute
+  '/device_page/ams_mapping_hotend': typeof Device_pageAms_mapping_hotendRoute
+  '/device_page/auto_refill_refill_info': typeof Device_pageAuto_refill_refill_infoRoute
+  '/device_page/connected_slots': typeof Device_pageConnected_slotsRoute
+  '/device_page/control_panel': typeof Device_pageControl_panelRoute
+  '/device_page/control_panel_debug': typeof Device_pageControl_panel_debugRoute
+  '/device_page/filament_load': typeof Device_pageFilament_loadRoute
+  '/device_page/filament_manual_pull': typeof Device_pageFilament_manual_pullRoute
+  '/device_page/hotend_detail': typeof Device_pageHotend_detailRoute
+  '/device_page/hotend_rack': typeof Device_pageHotend_rackRoute
+  '/device_page/hotend_rack_debug': typeof Device_pageHotend_rack_debugRoute
+  '/device_page/print_queue': typeof Device_pagePrint_queueRoute
 }
-
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
-  '/filament_manager': typeof FilamentmanagerRoute
-  '/device_page/ams_bridge_debug': typeof DevicepageAmsbridgedebugRoute
-  '/device_page/ams_control_web': typeof DevicepageAmscontrolwebRoute
-  '/device_page/ams_control_web_debug': typeof DevicepageAmscontrolwebdebugRoute
-  '/device_page/ams_ext_filament_edit': typeof DevicepageAmsextfilamenteditRoute
-  '/device_page/ams_ext_operation': typeof DevicepageAmsextoperationRoute
-  '/device_page/ams_filament_hotend': typeof DevicepageAmsfilamenthotendRoute
-  '/device_page/ams_mapping_hotend': typeof DevicepageAmsmappinghotendRoute
-  '/device_page/auto_refill_refill_info': typeof DevicepageAutorefillrefillinfoRoute
-  '/device_page/connected_slots': typeof DevicepageConnectedslotsRoute
-  '/device_page/control_panel': typeof DevicepageControlpanelRoute
-  '/device_page/control_panel_debug': typeof DevicepageControlpaneldebugRoute
-  '/device_page/filament_load': typeof DevicepageFilamentloadRoute
-  '/device_page/filament_manual_pull': typeof DevicepageFilamentmanualpullRoute
-  '/device_page/hotend_detail': typeof DevicepageHotenddetailRoute
-  '/device_page/hotend_rack': typeof DevicepageHotendrackRoute
-  '/device_page/hotend_rack_debug': typeof DevicepageHotendrackdebugRoute
-  '/device_page/print_queue': typeof DevicepagePrintqueueRoute
+  '/filament_manager': typeof Filament_managerRoute
+  '/device_page/ams_bridge_debug': typeof Device_pageAms_bridge_debugRoute
+  '/device_page/ams_control_web': typeof Device_pageAms_control_webRoute
+  '/device_page/ams_control_web_debug': typeof Device_pageAms_control_web_debugRoute
+  '/device_page/ams_ext_filament_edit': typeof Device_pageAms_ext_filament_editRoute
+  '/device_page/ams_ext_operation': typeof Device_pageAms_ext_operationRoute
+  '/device_page/ams_filament_hotend': typeof Device_pageAms_filament_hotendRoute
+  '/device_page/ams_mapping_hotend': typeof Device_pageAms_mapping_hotendRoute
+  '/device_page/auto_refill_refill_info': typeof Device_pageAuto_refill_refill_infoRoute
+  '/device_page/connected_slots': typeof Device_pageConnected_slotsRoute
+  '/device_page/control_panel': typeof Device_pageControl_panelRoute
+  '/device_page/control_panel_debug': typeof Device_pageControl_panel_debugRoute
+  '/device_page/filament_load': typeof Device_pageFilament_loadRoute
+  '/device_page/filament_manual_pull': typeof Device_pageFilament_manual_pullRoute
+  '/device_page/hotend_detail': typeof Device_pageHotend_detailRoute
+  '/device_page/hotend_rack': typeof Device_pageHotend_rackRoute
+  '/device_page/hotend_rack_debug': typeof Device_pageHotend_rack_debugRoute
+  '/device_page/print_queue': typeof Device_pagePrint_queueRoute
 }
-
 export interface FileRoutesById {
-  __root__: typeof rootRoute
+  __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
-  '/filament_manager': typeof FilamentmanagerRoute
-  '/device_page/ams_bridge_debug': typeof DevicepageAmsbridgedebugRoute
-  '/device_page/ams_control_web': typeof DevicepageAmscontrolwebRoute
-  '/device_page/ams_control_web_debug': typeof DevicepageAmscontrolwebdebugRoute
-  '/device_page/ams_ext_filament_edit': typeof DevicepageAmsextfilamenteditRoute
-  '/device_page/ams_ext_operation': typeof DevicepageAmsextoperationRoute
-  '/device_page/ams_filament_hotend': typeof DevicepageAmsfilamenthotendRoute
-  '/device_page/ams_mapping_hotend': typeof DevicepageAmsmappinghotendRoute
-  '/device_page/auto_refill_refill_info': typeof DevicepageAutorefillrefillinfoRoute
-  '/device_page/connected_slots': typeof DevicepageConnectedslotsRoute
-  '/device_page/control_panel': typeof DevicepageControlpanelRoute
-  '/device_page/control_panel_debug': typeof DevicepageControlpaneldebugRoute
-  '/device_page/filament_load': typeof DevicepageFilamentloadRoute
-  '/device_page/filament_manual_pull': typeof DevicepageFilamentmanualpullRoute
-  '/device_page/hotend_detail': typeof DevicepageHotenddetailRoute
-  '/device_page/hotend_rack': typeof DevicepageHotendrackRoute
-  '/device_page/hotend_rack_debug': typeof DevicepageHotendrackdebugRoute
-  '/device_page/print_queue': typeof DevicepagePrintqueueRoute
+  '/filament_manager': typeof Filament_managerRoute
+  '/device_page/ams_bridge_debug': typeof Device_pageAms_bridge_debugRoute
+  '/device_page/ams_control_web': typeof Device_pageAms_control_webRoute
+  '/device_page/ams_control_web_debug': typeof Device_pageAms_control_web_debugRoute
+  '/device_page/ams_ext_filament_edit': typeof Device_pageAms_ext_filament_editRoute
+  '/device_page/ams_ext_operation': typeof Device_pageAms_ext_operationRoute
+  '/device_page/ams_filament_hotend': typeof Device_pageAms_filament_hotendRoute
+  '/device_page/ams_mapping_hotend': typeof Device_pageAms_mapping_hotendRoute
+  '/device_page/auto_refill_refill_info': typeof Device_pageAuto_refill_refill_infoRoute
+  '/device_page/connected_slots': typeof Device_pageConnected_slotsRoute
+  '/device_page/control_panel': typeof Device_pageControl_panelRoute
+  '/device_page/control_panel_debug': typeof Device_pageControl_panel_debugRoute
+  '/device_page/filament_load': typeof Device_pageFilament_loadRoute
+  '/device_page/filament_manual_pull': typeof Device_pageFilament_manual_pullRoute
+  '/device_page/hotend_detail': typeof Device_pageHotend_detailRoute
+  '/device_page/hotend_rack': typeof Device_pageHotend_rackRoute
+  '/device_page/hotend_rack_debug': typeof Device_pageHotend_rack_debugRoute
+  '/device_page/print_queue': typeof Device_pagePrint_queueRoute
 }
-
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
@@ -470,151 +294,206 @@ export interface FileRouteTypes {
     | '/device_page/print_queue'
   fileRoutesById: FileRoutesById
 }
-
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AppRoute: typeof AppRoute
-  FilamentmanagerRoute: typeof FilamentmanagerRoute
-  DevicepageAmsbridgedebugRoute: typeof DevicepageAmsbridgedebugRoute
-  DevicepageAmscontrolwebRoute: typeof DevicepageAmscontrolwebRoute
-  DevicepageAmscontrolwebdebugRoute: typeof DevicepageAmscontrolwebdebugRoute
-  DevicepageAmsextfilamenteditRoute: typeof DevicepageAmsextfilamenteditRoute
-  DevicepageAmsextoperationRoute: typeof DevicepageAmsextoperationRoute
-  DevicepageAmsfilamenthotendRoute: typeof DevicepageAmsfilamenthotendRoute
-  DevicepageAmsmappinghotendRoute: typeof DevicepageAmsmappinghotendRoute
-  DevicepageAutorefillrefillinfoRoute: typeof DevicepageAutorefillrefillinfoRoute
-  DevicepageConnectedslotsRoute: typeof DevicepageConnectedslotsRoute
-  DevicepageControlpanelRoute: typeof DevicepageControlpanelRoute
-  DevicepageControlpaneldebugRoute: typeof DevicepageControlpaneldebugRoute
-  DevicepageFilamentloadRoute: typeof DevicepageFilamentloadRoute
-  DevicepageFilamentmanualpullRoute: typeof DevicepageFilamentmanualpullRoute
-  DevicepageHotenddetailRoute: typeof DevicepageHotenddetailRoute
-  DevicepageHotendrackRoute: typeof DevicepageHotendrackRoute
-  DevicepageHotendrackdebugRoute: typeof DevicepageHotendrackdebugRoute
-  DevicepagePrintqueueRoute: typeof DevicepagePrintqueueRoute
+  Filament_managerRoute: typeof Filament_managerRoute
+  Device_pageAms_bridge_debugRoute: typeof Device_pageAms_bridge_debugRoute
+  Device_pageAms_control_webRoute: typeof Device_pageAms_control_webRoute
+  Device_pageAms_control_web_debugRoute: typeof Device_pageAms_control_web_debugRoute
+  Device_pageAms_ext_filament_editRoute: typeof Device_pageAms_ext_filament_editRoute
+  Device_pageAms_ext_operationRoute: typeof Device_pageAms_ext_operationRoute
+  Device_pageAms_filament_hotendRoute: typeof Device_pageAms_filament_hotendRoute
+  Device_pageAms_mapping_hotendRoute: typeof Device_pageAms_mapping_hotendRoute
+  Device_pageAuto_refill_refill_infoRoute: typeof Device_pageAuto_refill_refill_infoRoute
+  Device_pageConnected_slotsRoute: typeof Device_pageConnected_slotsRoute
+  Device_pageControl_panelRoute: typeof Device_pageControl_panelRoute
+  Device_pageControl_panel_debugRoute: typeof Device_pageControl_panel_debugRoute
+  Device_pageFilament_loadRoute: typeof Device_pageFilament_loadRoute
+  Device_pageFilament_manual_pullRoute: typeof Device_pageFilament_manual_pullRoute
+  Device_pageHotend_detailRoute: typeof Device_pageHotend_detailRoute
+  Device_pageHotend_rackRoute: typeof Device_pageHotend_rackRoute
+  Device_pageHotend_rack_debugRoute: typeof Device_pageHotend_rack_debugRoute
+  Device_pagePrint_queueRoute: typeof Device_pagePrint_queueRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/filament_manager': {
+      id: '/filament_manager'
+      path: '/filament_manager'
+      fullPath: '/filament_manager'
+      preLoaderRoute: typeof Filament_managerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_bridge_debug': {
+      id: '/device_page/ams_bridge_debug'
+      path: '/device_page/ams_bridge_debug'
+      fullPath: '/device_page/ams_bridge_debug'
+      preLoaderRoute: typeof Device_pageAms_bridge_debugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_control_web': {
+      id: '/device_page/ams_control_web'
+      path: '/device_page/ams_control_web'
+      fullPath: '/device_page/ams_control_web'
+      preLoaderRoute: typeof Device_pageAms_control_webRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_control_web_debug': {
+      id: '/device_page/ams_control_web_debug'
+      path: '/device_page/ams_control_web_debug'
+      fullPath: '/device_page/ams_control_web_debug'
+      preLoaderRoute: typeof Device_pageAms_control_web_debugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_ext_filament_edit': {
+      id: '/device_page/ams_ext_filament_edit'
+      path: '/device_page/ams_ext_filament_edit'
+      fullPath: '/device_page/ams_ext_filament_edit'
+      preLoaderRoute: typeof Device_pageAms_ext_filament_editRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_ext_operation': {
+      id: '/device_page/ams_ext_operation'
+      path: '/device_page/ams_ext_operation'
+      fullPath: '/device_page/ams_ext_operation'
+      preLoaderRoute: typeof Device_pageAms_ext_operationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_filament_hotend': {
+      id: '/device_page/ams_filament_hotend'
+      path: '/device_page/ams_filament_hotend'
+      fullPath: '/device_page/ams_filament_hotend'
+      preLoaderRoute: typeof Device_pageAms_filament_hotendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/ams_mapping_hotend': {
+      id: '/device_page/ams_mapping_hotend'
+      path: '/device_page/ams_mapping_hotend'
+      fullPath: '/device_page/ams_mapping_hotend'
+      preLoaderRoute: typeof Device_pageAms_mapping_hotendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/auto_refill_refill_info': {
+      id: '/device_page/auto_refill_refill_info'
+      path: '/device_page/auto_refill_refill_info'
+      fullPath: '/device_page/auto_refill_refill_info'
+      preLoaderRoute: typeof Device_pageAuto_refill_refill_infoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/connected_slots': {
+      id: '/device_page/connected_slots'
+      path: '/device_page/connected_slots'
+      fullPath: '/device_page/connected_slots'
+      preLoaderRoute: typeof Device_pageConnected_slotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/control_panel': {
+      id: '/device_page/control_panel'
+      path: '/device_page/control_panel'
+      fullPath: '/device_page/control_panel'
+      preLoaderRoute: typeof Device_pageControl_panelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/control_panel_debug': {
+      id: '/device_page/control_panel_debug'
+      path: '/device_page/control_panel_debug'
+      fullPath: '/device_page/control_panel_debug'
+      preLoaderRoute: typeof Device_pageControl_panel_debugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/filament_load': {
+      id: '/device_page/filament_load'
+      path: '/device_page/filament_load'
+      fullPath: '/device_page/filament_load'
+      preLoaderRoute: typeof Device_pageFilament_loadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/filament_manual_pull': {
+      id: '/device_page/filament_manual_pull'
+      path: '/device_page/filament_manual_pull'
+      fullPath: '/device_page/filament_manual_pull'
+      preLoaderRoute: typeof Device_pageFilament_manual_pullRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/hotend_detail': {
+      id: '/device_page/hotend_detail'
+      path: '/device_page/hotend_detail'
+      fullPath: '/device_page/hotend_detail'
+      preLoaderRoute: typeof Device_pageHotend_detailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/hotend_rack': {
+      id: '/device_page/hotend_rack'
+      path: '/device_page/hotend_rack'
+      fullPath: '/device_page/hotend_rack'
+      preLoaderRoute: typeof Device_pageHotend_rackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/hotend_rack_debug': {
+      id: '/device_page/hotend_rack_debug'
+      path: '/device_page/hotend_rack_debug'
+      fullPath: '/device_page/hotend_rack_debug'
+      preLoaderRoute: typeof Device_pageHotend_rack_debugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/device_page/print_queue': {
+      id: '/device_page/print_queue'
+      path: '/device_page/print_queue'
+      fullPath: '/device_page/print_queue'
+      preLoaderRoute: typeof Device_pagePrint_queueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AppRoute: AppRoute,
-  FilamentmanagerRoute: FilamentmanagerRoute,
-  DevicepageAmsbridgedebugRoute: DevicepageAmsbridgedebugRoute,
-  DevicepageAmscontrolwebRoute: DevicepageAmscontrolwebRoute,
-  DevicepageAmscontrolwebdebugRoute: DevicepageAmscontrolwebdebugRoute,
-  DevicepageAmsextfilamenteditRoute: DevicepageAmsextfilamenteditRoute,
-  DevicepageAmsextoperationRoute: DevicepageAmsextoperationRoute,
-  DevicepageAmsfilamenthotendRoute: DevicepageAmsfilamenthotendRoute,
-  DevicepageAmsmappinghotendRoute: DevicepageAmsmappinghotendRoute,
-  DevicepageAutorefillrefillinfoRoute: DevicepageAutorefillrefillinfoRoute,
-  DevicepageConnectedslotsRoute: DevicepageConnectedslotsRoute,
-  DevicepageControlpanelRoute: DevicepageControlpanelRoute,
-  DevicepageControlpaneldebugRoute: DevicepageControlpaneldebugRoute,
-  DevicepageFilamentloadRoute: DevicepageFilamentloadRoute,
-  DevicepageFilamentmanualpullRoute: DevicepageFilamentmanualpullRoute,
-  DevicepageHotenddetailRoute: DevicepageHotenddetailRoute,
-  DevicepageHotendrackRoute: DevicepageHotendrackRoute,
-  DevicepageHotendrackdebugRoute: DevicepageHotendrackdebugRoute,
-  DevicepagePrintqueueRoute: DevicepagePrintqueueRoute,
+  Filament_managerRoute: Filament_managerRoute,
+  Device_pageAms_bridge_debugRoute: Device_pageAms_bridge_debugRoute,
+  Device_pageAms_control_webRoute: Device_pageAms_control_webRoute,
+  Device_pageAms_control_web_debugRoute: Device_pageAms_control_web_debugRoute,
+  Device_pageAms_ext_filament_editRoute: Device_pageAms_ext_filament_editRoute,
+  Device_pageAms_ext_operationRoute: Device_pageAms_ext_operationRoute,
+  Device_pageAms_filament_hotendRoute: Device_pageAms_filament_hotendRoute,
+  Device_pageAms_mapping_hotendRoute: Device_pageAms_mapping_hotendRoute,
+  Device_pageAuto_refill_refill_infoRoute:
+    Device_pageAuto_refill_refill_infoRoute,
+  Device_pageConnected_slotsRoute: Device_pageConnected_slotsRoute,
+  Device_pageControl_panelRoute: Device_pageControl_panelRoute,
+  Device_pageControl_panel_debugRoute: Device_pageControl_panel_debugRoute,
+  Device_pageFilament_loadRoute: Device_pageFilament_loadRoute,
+  Device_pageFilament_manual_pullRoute: Device_pageFilament_manual_pullRoute,
+  Device_pageHotend_detailRoute: Device_pageHotend_detailRoute,
+  Device_pageHotend_rackRoute: Device_pageHotend_rackRoute,
+  Device_pageHotend_rack_debugRoute: Device_pageHotend_rack_debugRoute,
+  Device_pagePrint_queueRoute: Device_pagePrint_queueRoute,
 }
-
-export const routeTree = rootRoute
+export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-/* ROUTE_MANIFEST_START
-{
-  "routes": {
-    "__root__": {
-      "filePath": "__root.tsx",
-      "children": [
-        "/",
-        "/about",
-        "/app",
-        "/filament_manager",
-        "/device_page/ams_bridge_debug",
-        "/device_page/ams_control_web",
-        "/device_page/ams_control_web_debug",
-        "/device_page/ams_ext_filament_edit",
-        "/device_page/ams_ext_operation",
-        "/device_page/ams_filament_hotend",
-        "/device_page/ams_mapping_hotend",
-        "/device_page/auto_refill_refill_info",
-        "/device_page/connected_slots",
-        "/device_page/control_panel",
-        "/device_page/control_panel_debug",
-        "/device_page/filament_load",
-        "/device_page/filament_manual_pull",
-        "/device_page/hotend_detail",
-        "/device_page/hotend_rack",
-        "/device_page/hotend_rack_debug",
-        "/device_page/print_queue"
-      ]
-    },
-    "/": {
-      "filePath": "index.tsx"
-    },
-    "/about": {
-      "filePath": "about.tsx"
-    },
-    "/app": {
-      "filePath": "app.tsx"
-    },
-    "/filament_manager": {
-      "filePath": "filament_manager.tsx"
-    },
-    "/device_page/ams_bridge_debug": {
-      "filePath": "device_page/ams_bridge_debug.tsx"
-    },
-    "/device_page/ams_control_web": {
-      "filePath": "device_page/ams_control_web.tsx"
-    },
-    "/device_page/ams_control_web_debug": {
-      "filePath": "device_page/ams_control_web_debug.tsx"
-    },
-    "/device_page/ams_ext_filament_edit": {
-      "filePath": "device_page/ams_ext_filament_edit.tsx"
-    },
-    "/device_page/ams_ext_operation": {
-      "filePath": "device_page/ams_ext_operation.tsx"
-    },
-    "/device_page/ams_filament_hotend": {
-      "filePath": "device_page/ams_filament_hotend.tsx"
-    },
-    "/device_page/ams_mapping_hotend": {
-      "filePath": "device_page/ams_mapping_hotend.tsx"
-    },
-    "/device_page/auto_refill_refill_info": {
-      "filePath": "device_page/auto_refill_refill_info.tsx"
-    },
-    "/device_page/connected_slots": {
-      "filePath": "device_page/connected_slots.tsx"
-    },
-    "/device_page/control_panel": {
-      "filePath": "device_page/control_panel.tsx"
-    },
-    "/device_page/control_panel_debug": {
-      "filePath": "device_page/control_panel_debug.tsx"
-    },
-    "/device_page/filament_load": {
-      "filePath": "device_page/filament_load.tsx"
-    },
-    "/device_page/filament_manual_pull": {
-      "filePath": "device_page/filament_manual_pull.tsx"
-    },
-    "/device_page/hotend_detail": {
-      "filePath": "device_page/hotend_detail.tsx"
-    },
-    "/device_page/hotend_rack": {
-      "filePath": "device_page/hotend_rack.tsx"
-    },
-    "/device_page/hotend_rack_debug": {
-      "filePath": "device_page/hotend_rack_debug.tsx"
-    },
-    "/device_page/print_queue": {
-      "filePath": "device_page/print_queue.tsx"
-    }
-  }
-}
-ROUTE_MANIFEST_END */
